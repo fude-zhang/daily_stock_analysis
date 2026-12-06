@@ -156,7 +156,7 @@ def _valid_exchange_code(exchange: str, base: str, digit_lens: tuple[int, ...]) 
                 # alphanumeric bases containing at least one digit are valid,
                 # mirroring the jp SuffixMarketSpec in market_symbol_utils.
                 if (
-            base.isascii()
+                base.isascii()
                                 and base.isalnum()
                                 and len(base) in (4, 5)
                                 and any(ch.isdigit() for ch in base)
