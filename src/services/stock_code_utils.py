@@ -163,7 +163,7 @@ def _valid_exchange_code(exchange: str, base: str, digit_lens: tuple[int, ...]) 
         ):
             return True
         return False
-        if not (base.isdigit() and len(base) in digit_lens):
+    if not (base.isdigit() and len(base) in digit_lens):
         return False
     if exchange in {"SH", "SS"}:
         return _infer_cn_exchange(base) == "SH"
