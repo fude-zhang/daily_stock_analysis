@@ -152,17 +152,17 @@ def _is_us_index_code(code: str) -> bool:
 
 def _valid_exchange_code(exchange: str, base: str, digit_lens: tuple[int, ...]) -> bool:
     if exchange == "T" and not base.isdigit():
-                # Tokyo alphanumeric codes (e.g. 130A, 314A, 707A): 4-5 char
-                # alphanumeric bases containing at least one digit are valid,
-                # mirroring the jp SuffixMarketSpec in market_symbol_utils.
-                if (
-                base.isascii()
-                                and base.isalnum()
-                                and len(base) in (4, 5)
-                                and any(ch.isdigit() for ch in base)
-                ):
-                                return True
-                            return False
+        # Tokyo alphanumeric codes (e.g. 130A, 314A, 707A): 4-5 char
+        # alphanumeric bases containing at least one digit are valid,
+        # mirroring the jp SuffixMarketSpec in market_symbol_utils.
+        if (
+            base.isascii()
+            and base.isalnum()
+            and len(base) in (4, 5)
+            and any(ch.isdigit() for ch in base)
+        ):
+            return True
+        return False
         if not (base.isdigit() and len(base) in digit_lens):
         return False
     if exchange in {"SH", "SS"}:
