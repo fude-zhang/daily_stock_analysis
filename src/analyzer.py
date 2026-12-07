@@ -5658,9 +5658,9 @@ Below are the news search results for **{stock_name}({code})** from the last {ne
 2. 🎯 **Positive catalysts**: earnings, contracts, policy
 3. 📊 **Earnings expectations**: annual report previews, earnings flash reports
 4. 🕒 **Time rules (mandatory)**:
-   - Every item written to `risk_alerts` / `positive_catalysts` / `latest_news` must include a specific date (YYYY-MM-DD)
+   - Every item written to `risk_alerts` / `positive_catalysts` / `latest_news` must include a specific date (YYYY-MM-DD); if the date cannot be determined, write the date as "date unknown" instead
    - Ignore all news older than the last {news_window_days} days
-   - Ignore all news whose publication date is unknown or cannot be determined
+   - News with an unknown publication date may be used, but must be marked "date unknown" and must not be treated as a short-term catalyst (background context only)
 
 ```
 {news_context}
@@ -5673,9 +5673,9 @@ Below are the news search results for **{stock_name}({code})** from the last {ne
 2. 🎯 **利好催化**：业绩、合同、政策
 3. 📊 **业绩预期**：年报预告、业绩快报
 4. 🕒 **时间规则（强制）**：
-   - 输出到 `risk_alerts` / `positive_catalysts` / `latest_news` 的每一条都必须带具体日期（YYYY-MM-DD）
+   - 输出到 `risk_alerts` / `positive_catalysts` / `latest_news` 的每一条都必须带具体日期（YYYY-MM-DD）；无法确定日期的，日期写「日期未知」
    - 超出近{news_window_days}日窗口的新闻一律忽略
-   - 时间未知、无法确定发布日期的新闻一律忽略
+   - 时间未知、无法确定发布日期的新闻可以采用，但必须标注「日期未知」，且不得作为短期催化依据（仅作背景信息）
 
 ```
 {news_context}
