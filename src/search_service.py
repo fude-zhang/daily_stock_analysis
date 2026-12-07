@@ -4821,6 +4821,7 @@ class SearchService:
                     response,
                     search_days=search_days,
                     max_results=provider_max_results,
+                    keep_unknown=True,
                     deduplicate=False,
                     log_scope=f"{stock_code}:{provider.name}:{dim['name']}",
                 )
